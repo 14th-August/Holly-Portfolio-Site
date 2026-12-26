@@ -1,5 +1,8 @@
-# Iris-Portfolio-Website
-A Freelance SEO website for a makeup artist who I know. The project will also support backend client capabilities and finding clients through postings.
+# Holly-Website
+
+A Freelance SEO website for a makeup artist who I know. 
+The project will also support BI Analytics and servicing customers requests.
+This will feature a CDN as well as a database.
 
 ## Deployed on Vercel
 
