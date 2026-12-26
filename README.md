@@ -2,7 +2,7 @@
 
 - A Freelance SEO website for a makeup artist who I know. 
 - The project will also support BI Analytics and servicing customers requests.
-- This will feature a CDN as well as a database.
+- This will feature a CDN built into Vercel, as well as a database hosted on Supabase for admin and BI.
 
 # System Design
 
