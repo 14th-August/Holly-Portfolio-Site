@@ -4,7 +4,10 @@ import { useState, useCallback, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { aboutPhotos } from "../../utils/about";
+import { bio, site } from "../../utils/site";
 
+/* NEEDS REFACTOR: unchanged in design since the Iris site (only the colours and
+   photos are new). Needs the new fonts and layout, and Holly's own bio. */
 interface IntroCardProps {
   images?: string[];
 }
@@ -52,7 +55,7 @@ export default function IntroCard({ images = aboutPhotos }: IntroCardProps) {
   if (!cards || cards.length === 0) return null;
 
   return (
-    <div className="w-full bg-white">
+    <div className="w-full bg-background">
       <div className="max-w-6xl mx-auto flex flex-col md:grid md:grid-cols-[5fr_6fr] gap-10 md:gap-16 p-8 md:p-16 items-center">
 
         {/* Mobile-Only Title: Renders above the image stack on small screens */}
@@ -61,9 +64,9 @@ export default function IntroCard({ images = aboutPhotos }: IntroCardProps) {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={itemVariants}
-          className="block md:hidden text-4xl whitespace-nowrap text-black font-[family-name:var(--font-montserrat)] font-extralight uppercase tracking-[0.3em] text-center w-full"
+          className="block md:hidden text-4xl whitespace-nowrap text-foreground uppercase tracking-[0.3em] text-center w-full"
         >
-          Iris Beauty
+            {site.name}
         </motion.h2>
 
         {/* Left Column: Interactive Image Stack + cycle hint */}
@@ -102,7 +105,7 @@ export default function IntroCard({ images = aboutPhotos }: IntroCardProps) {
                       }}
                       exit={{ x: -300, opacity: 0, scale: 0.9 }}
                       transition={{ type: "spring", stiffness: 100, damping: 25 }}
-                      className="group absolute inset-0 overflow-hidden bg-gray-200 shadow-xl ring-1 ring-black/5 origin-center select-none"
+                      className="group absolute inset-0 overflow-hidden bg-placeholder shadow-xl ring-1 ring-foreground/10 origin-center select-none"
                     >
                       <Image
                         src={src}
@@ -111,7 +114,7 @@ export default function IntroCard({ images = aboutPhotos }: IntroCardProps) {
                         sizes="(max-width: 768px) 100vw, 448px"
                         className="object-cover cursor-pointer transition-transform duration-700 group-hover:scale-105"
                         draggable={false}
-                        priority={isTop}
+                        preload={isTop}
                       />
                     </motion.div>
                   );
@@ -125,7 +128,7 @@ export default function IntroCard({ images = aboutPhotos }: IntroCardProps) {
             type="button"
             onClick={cycleDeck}
             aria-label="Show next photo"
-            className="mt-6 flex items-center gap-2 text-gray-400 hover:text-gray-700 transition-colors duration-300 font-[family-name:var(--font-montserrat)] text-[11px] font-light uppercase tracking-[0.3em] cursor-pointer"
+            className="mt-6 flex items-center gap-2 text-faint hover:text-foreground transition-colors duration-300 text-[11px] uppercase tracking-[0.3em] cursor-pointer"
           >
             <span>Tap to cycle</span>
             <motion.span
@@ -143,7 +146,7 @@ export default function IntroCard({ images = aboutPhotos }: IntroCardProps) {
 
         {/* Right Column: Scroll-Revealed Typography */}
         <motion.div
-          className="space-y-4 mb-20 text-gray-600 font-[family-name:var(--font-montserrat)] font-light text-sm md:text-base"
+          className="space-y-4 mb-20 text-soft text-sm md:text-base"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -151,33 +154,25 @@ export default function IntroCard({ images = aboutPhotos }: IntroCardProps) {
         >
           <motion.h2
             variants={itemVariants}
-            className="hidden md:block text-left text-4xl mt-20 mb-8 whitespace-nowrap md:text-5xl text-black font-[family-name:var(--font-montserrat)] font-extralight uppercase tracking-[0.3em] leading-tight"
+            className="hidden md:block text-left text-4xl mt-20 mb-8 whitespace-nowrap md:text-5xl text-foreground uppercase tracking-[0.3em] leading-tight"
           >
-            Iris Beauty
+            {site.name}
           </motion.h2>
 
           <motion.p
             variants={itemVariants}
-            className="text-2xl md:text-2xl text-center md:text-left text-gray-600 mb-6 leading-relaxed font-[family-name:var(--font-montserrat)] font-light"
+            className="text-2xl md:text-2xl text-center md:text-left text-soft mb-6 leading-relaxed"
           >
-            Hsiang-Ning Yu
+            {bio.intro}
           </motion.p>
 
           <motion.div
             variants={itemVariants}
-            className="space-y-4 text-gray-600 font-[family-name:var(--font-montserrat)] font-light text-sm md:text-base"
+            className="space-y-4 text-soft text-sm md:text-base"
           >
-            <p className="leading-relaxed">
-              I have worked with various models from various parts of Asia all the way to Canadas west coast,
-              I have experience from make up to special effects, all the way to bridal work.
-              Being a professional makeup artist has allowed me to express my creativity in unique ways,
-              I am dedicated to providing exceptional service to my clients.
-            </p>
-            <p className="leading-relaxed">
-              When I am not working, I spend time with my loved ones and going for long walks! Now based in Canada,
-              I am currently open for freelance and contract work, and I am so excited to bring that same dedication to my clients here.
-              Please feel free to explore my portfolio to see some of my work!
-            </p>
+            {bio.paragraphs.map((text) => (
+              <p key={text} className="leading-relaxed">{text}</p>
+            ))}
           </motion.div>
         </motion.div>
 

@@ -7,6 +7,9 @@ import Link from 'next/link';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { ImageItem, getModelName } from '@/utils/models';
 
+/* NEEDS REFACTOR: unchanged in design since the Iris site (only recoloured).
+   Needs the new fonts, photo borders and hover. Its fullscreen view is a copy
+   of the one in Displays.tsx; share one component. */
 interface GalleryProps {
   images: ImageItem[];
   actionType?: 'route' | 'lightbox';
@@ -60,12 +63,12 @@ export default function EditorialGallery({ images, actionType = 'route', showLab
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
         loading={eager ? 'eager' : 'lazy'}
-        priority={eager}
+        preload={eager}
       />
       { showLabels && (
         <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8 pointer-events-none">
-          <h3 className="text-white font-[family-name:var(--font-montserrat)] font-extralight uppercase tracking-[0.3em]">
-            @{getModelName(img.modelId)}
+          <h3 className="text-white uppercase tracking-[0.3em]">
+            {getModelName(img.modelId)}
           </h3>
         </div>
       )}
@@ -81,7 +84,7 @@ export default function EditorialGallery({ images, actionType = 'route', showLab
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           onClick={() => setSelectedImage(null)}
-          className="bg-white flex items-center justify-center cursor-zoom-out"
+          className="bg-background flex items-center justify-center cursor-zoom-out"
           style={{
             position: 'fixed',
             top: 0,
@@ -97,7 +100,7 @@ export default function EditorialGallery({ images, actionType = 'route', showLab
               e.stopPropagation();
               setSelectedImage(null);
             }}
-            className="p-3 bg-neutral-100 hover:bg-neutral-200 text-black rounded-full cursor-pointer shadow-md transition-colors"
+            className="p-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full cursor-pointer shadow-md transition-colors"
             style={{
               position: 'fixed',
               bottom: '2rem',
@@ -126,7 +129,7 @@ export default function EditorialGallery({ images, actionType = 'route', showLab
               src={selectedImage.src}
               alt={selectedImage.alt}
               fill
-              priority
+              preload
               sizes="(max-width: 1024px) 100vw, 800px"
               style={{ objectFit: 'contain' }}
             />
@@ -147,7 +150,7 @@ export default function EditorialGallery({ images, actionType = 'route', showLab
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-10%" }}
-              className="group relative w-full aspect-[4/5] overflow-hidden bg-neutral-100"
+              className="group relative w-full aspect-[4/5] overflow-hidden bg-placeholder"
             >
               {actionType === 'route' ? (
                 <Link href={`/collections/${img.modelId}`} className="absolute inset-0 z-20 cursor-pointer">

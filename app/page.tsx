@@ -1,17 +1,22 @@
-import VideoHero from "../components/ui/Video";
-import Displays from "../components/ui/Displays";
-import { RecommendedPhotos } from "../utils/recommend";
-import Introcard from "../components/ui/Introcard";
-import Awards from "../components/ui/Awards";
-import Contact from "../components/ui/Contact";
+import Philosophy from "../components/ui/Philosophy";
+import AboutMe from "../components/ui/AboutMe";
+import Services from "../components/ui/Services";
+import PastEvents from "../components/ui/PastEvents";
+import InstagramFeed from "../components/ui/InstagramFeed";
+import Footer from "../components/ui/Footer";
+import { site } from "../utils/site";
+
 export default function Home() {
   return (
-    <>
-      <VideoHero />
-      <Displays images={RecommendedPhotos} />
-      <Introcard />
-      <Awards />
-      <Contact />
-    </>
+    <div className="bridal-paper relative isolate">
+      {/* Main heading for screen readers and search engines; not visible */}
+      <h1 className="sr-only">{`${site.name}, ${site.role}`}</h1>
+      <Philosophy />
+      <AboutMe />
+      <Services />
+      <PastEvents />
+      <InstagramFeed />
+      <Footer />
+    </div>
   );
 }

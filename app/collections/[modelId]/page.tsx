@@ -3,6 +3,8 @@ import { getPhotosByModel, getModelName } from '@/utils/models';
 import EditorialGallery from '@/components/ui/Cards';
 import { notFound } from 'next/navigation';
 
+/* NEEDS REFACTOR: unchanged in design since the Iris site. Only reached from the
+   gallery pages, which nothing links to yet. */
 export default async function CollectionPage({
   params,
 }: {
@@ -14,8 +16,8 @@ export default async function CollectionPage({
   if (!images) notFound();
 
   return (
-    <main className="min-h-screen bg-white">
-      <h1 className="text-center text-black font-[family-name:var(--font-montserrat)] font-extralight uppercase tracking-[0.3em] pt-16 ">
+    <main className="min-h-screen bg-background">
+      <h1 className="text-center text-foreground uppercase tracking-[0.3em] pt-16 ">
         
         {getModelName(modelId)}
       </h1>

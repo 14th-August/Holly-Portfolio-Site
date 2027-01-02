@@ -2,7 +2,34 @@
 
 import Link from 'next/link';
 import { useState, useEffect, useRef } from "react";
+import { navLinks, site } from "@/utils/site";
+import Logo from "./Logo";
+import { FloralCorner } from "@/components/ui/Florals";
+import { swipeOnHover, swipeText } from "@/utils/swipe";
 
+
+/* Header text link, the logo included, with the pink swipe on hover. */
+function HeaderLink({
+  href,
+  onClick,
+  className = "",
+  children,
+}: {
+  href: string;
+  onClick?: () => void;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className={`inline-block whitespace-nowrap py-1 ${swipeText} ${swipeOnHover} ${className}`}
+    >
+      {children}
+    </Link>
+  );
+}
 
 /* Navbar Component:
    Resizes based on screen size, driving 2 states (desktop + mobile menu).
@@ -72,79 +99,68 @@ export function Navbar() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isOpen]);
 
-  function getMenuClasses() {
-    const menuClasses = [
-      'md:flex',
-      'md:flex-row',
-      'md:static',
-      'md:w-auto',
-      'md:bg-transparent',
-      'md:p-0',
-      'md:gap-10',
-      'md:items-center'
-    ];
-
-    if (isOpen) {
-      menuClasses.push(
-        'flex', 'flex-col', 'items-start', 'absolute', 'top-[70px]',
-        'bg-white', 'w-full', 'p-4', 'left-0', 'gap-10', 'z-50', 'shadow-lg'
-      );
-    } else {
-      menuClasses.push("hidden");
-    }
-    return menuClasses.join(' ');
-  }
+  const closeMenu = () => setIsOpen(false);
 
   return (
     <nav
       ref={navRef}
-      className={`sticky top-0 z-50 bg-white text-black font-[family-name:var(--font-montserrat)] font-extralight uppercase tracking-[0.3em] transition-transform duration-300 ${
+      className={`sticky top-0 z-50 bg-background text-foreground font-header text-base font-bold uppercase tracking-[0.15em] md:max-lg:text-sm transition-transform duration-300 ${
         showNav ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="w-full max-w-[1400px] mx-auto flex justify-between items-center py-4 px-6 md:px-12">
-        <Link
-          href="/"
-          onClick={() => setIsOpen(false)}
-          className="text-xl md:text-xl whitespace-nowrap flex-shrink-0"
-        >
-          Iris Beauty
-          <h6 className="text-xs md:text-xs">Hsiang-Ning Yu</h6>
-        </Link>
-        <div className={getMenuClasses()}>
-          <Link href="/gallery/portfolio" onClick={() => setIsOpen(false)} className="mx-2 relative group pb-1 hover:text-blue-600 active:text-blue-600">
-            Portfolio
-            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-blue-600 group-active:scale-x-100 scale-x-0 group-hover:scale-x-95 transition-transform duration-300 origin-left"></span>
-          </Link>
-          <Link href="/gallery/shows" onClick={() => setIsOpen(false)} className="mx-2 relative group pb-1 hover:text-blue-600 active:text-blue-600">
-            Shows
-            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-blue-600 group-active:scale-x-100 scale-x-0 group-hover:scale-x-95 transition-transform duration-300 origin-left"></span>
-          </Link>
-          <Link href="/about" onClick={() => setIsOpen(false)} className="mx-2 relative group pb-1 hover:text-blue-600 active:text-blue-600">
-            About
-            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-blue-600 group-active:scale-x-100 scale-x-0 group-hover:scale-x-95 transition-transform duration-300 origin-left"></span>
-          </Link>
-          <Link href="/contact" onClick={() => setIsOpen(false)} className="mx-2 relative group pb-1 hover:text-blue-600 active:text-blue-600">
-            Contact
-            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-blue-600 group-active:scale-x-100 scale-x-0 group-hover:scale-x-95 transition-transform duration-300 origin-left"></span>
-          </Link>
+      <FloralCorner />
+      <div className="w-full max-w-[1400px] mx-auto flex md:grid md:grid-cols-[1fr_auto_1fr] justify-between items-center pt-3 pb-3 px-4 md:px-6 lg:px-12">
+        <HeaderLink href="/" onClick={closeMenu} className="flex-shrink-0 justify-self-start text-xl font-semibold">
+          <Logo />
+        </HeaderLink>
+
+        <div className="hidden md:flex items-center gap-8 lg:gap-12">
+          {navLinks.map((link) => (
+            <HeaderLink key={link.href} href={link.href}>
+              {link.label}
+            </HeaderLink>
+          ))}
         </div>
 
-        {/* Hamburger (mobile only). Ternary swaps X / hamburger icon. */}
-        <div className="md:hidden flex items-center">
-          <button onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? (
-              <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
-          </button>
+        {/* Wrapper handles visibility so it can't clash with the link's own display */}
+        <div className="hidden md:block justify-self-end">
+          <HeaderLink href={site.bookingUrl}>Book Now</HeaderLink>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          className="md:hidden p-2"
+        >
+          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+            />
+          </svg>
+        </button>
       </div>
+
+      {isOpen && (
+        <div
+          id="mobile-menu"
+          className="md:hidden absolute top-full left-0 w-full bg-background p-6 flex flex-col gap-6 border-b border-foreground/20"
+        >
+          {navLinks.map((link) => (
+            <HeaderLink key={link.href} href={link.href} onClick={closeMenu} className="self-start">
+              {link.label}
+            </HeaderLink>
+          ))}
+          <HeaderLink href={site.bookingUrl} onClick={closeMenu} className="self-start">
+            Book Now
+          </HeaderLink>
+        </div>
+      )}
     </nav>
   );
 }

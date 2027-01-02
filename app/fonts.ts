@@ -1,25 +1,34 @@
-/* Used to get different types of make up esc fonts, decided I went with Playfair
-and ZCOOL XiaoWei for the project, but I might change it later on. */
+import { Do_Hyeon, Gothic_A1, Montserrat, Source_Sans_3 } from "next/font/google";
 
-/* ecided to add Montserrat as well*/
-
-import { Playfair_Display, ZCOOL_XiaoWei, Montserrat } from 'next/font/google';
-
-export const playfair = Playfair_Display({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-playfair', 
+/* Everything below the header. Variable font, so every weight is available. */
+export const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-source-sans",
 });
 
-export const zcool = ZCOOL_XiaoWei({
-  weight: '400',
-  subsets: ['latin'], 
-  display: 'swap',
-  variable: '--font-zcool',
+/* Korean gothic for the header links, and the specialties line beside the
+   landing page photo. */
+export const gothic = Gothic_A1({
+  weight: ["600", "700"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-gothic",
 });
 
+/* Logo lettering, also used for section headings and the services text. */
 export const montserrat = Montserrat({
-  weight: ['400', '500', '600', '700', '800'],
-  subsets: ['latin'],
-  variable: '--font-montserrat',
+  weight: ["500", "600"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-montserrat",
+});
+
+/* Korean text in the logo. Not preloaded because next/font can only preload
+   its Latin characters. */
+export const doHyeon = Do_Hyeon({
+  weight: "400",
+  preload: false,
+  display: "swap",
+  variable: "--font-do-hyeon",
 });

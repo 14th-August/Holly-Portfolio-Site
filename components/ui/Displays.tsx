@@ -8,7 +8,12 @@ import { WheelGesturesPlugin } from 'embla-carousel-wheel-gestures';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import { motion, AnimatePresence } from 'framer-motion';
 
-/* The carouselling photos at the beginning of the site.
+/* NEEDS REFACTOR: not used at the moment; Past Events took its place on the
+   landing page and it is kept for a future gallery page. Unchanged in design since the Iris site (only the heading and
+   colours are new). Needs the photo borders and hover used elsewhere. Its
+   fullscreen view is a copy of the one in Cards.tsx; share one component.
+
+   The Featured Looks carousel.
    Clicking any image opens a fullscreen lightbox identical to
    EditorialGallery's (portal, fade/scale animation, Escape +
    click-outside to close, body scroll-lock). */
@@ -61,7 +66,7 @@ export default function Displays({ images }: RecommendedPhotos) {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
                     onClick={() => setSelectedImage(null)}
-                    className="bg-white flex items-center justify-center cursor-zoom-out"
+                    className="bg-background flex items-center justify-center cursor-zoom-out"
                     style={{
                         position: 'fixed',
                         top: 0,
@@ -77,7 +82,7 @@ export default function Displays({ images }: RecommendedPhotos) {
                             e.stopPropagation();
                             setSelectedImage(null);
                         }}
-                        className="p-3 bg-neutral-100 hover:bg-neutral-200 text-black rounded-full cursor-pointer shadow-md transition-colors"
+                        className="p-3 bg-neutral-900 hover:bg-neutral-800 text-white rounded-full cursor-pointer shadow-md transition-colors"
                         style={{
                             position: 'fixed',
                             bottom: '2rem',
@@ -106,7 +111,7 @@ export default function Displays({ images }: RecommendedPhotos) {
                             src={selectedImage}
                             alt="Featured look fullscreen"
                             fill
-                            priority
+                            preload
                             sizes="(max-width: 1024px) 100vw, 800px"
                             style={{ objectFit: 'contain' }}
                         />
@@ -117,12 +122,12 @@ export default function Displays({ images }: RecommendedPhotos) {
     );
 
     return (
-        <div className="w-full bg-white text-black">
-            <div className="p-4.5 text-center font-[family-name:var(--font-montserrat)] uppercase tracking-[0.2em]">
-                <h1 className="relative flex align-center text-black justify-center w-full
-                        text-2xl opacity-0 animate-fade-in-up [animation-delay:1.5s]">
+        <div className="w-full text-foreground">
+            <div className="p-4.5 text-center uppercase tracking-[0.2em]">
+                <h2 className="relative flex align-center text-foreground justify-center w-full
+                        pl-[0.15em] font-logo text-2xl font-semibold uppercase tracking-[0.15em] opacity-0 animate-fade-in-up [animation-delay:1.5s]">
                     Featured Looks
-                </h1>
+                </h2>
             </div>
 
             <div className="w-full mt-0 overflow-hidden opacity-0 animate-fade-in-up [animation-delay:2s]"
